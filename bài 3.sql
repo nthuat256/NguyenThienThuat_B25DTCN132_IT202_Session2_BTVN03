@@ -1,0 +1,30 @@
+CREATE DATABASE OrderSystem;
+USE OrderSystem;
+
+CREATE TABLE CUSTOMERS (
+    CustomerID INT PRIMARY KEY
+);
+
+CREATE TABLE ORDERS (
+    OrderID INT PRIMARY KEY,
+    OrderDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    TotalAmount DECIMAL(10,2) NOT NULL,
+    CustomerID INT NOT NULL,
+    CONSTRAINT chk_total_amount CHECK (TotalAmount >= 0),
+    CONSTRAINT fk_customer
+        FOREIGN KEY (CustomerID)
+        REFERENCES CUSTOMERS(CustomerID)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+
+INSERT INTO CUSTOMERS (CustomerID) VALUES (1), (2);
+
+INSERT INTO ORDERS (OrderID, TotalAmount, CustomerID)
+VALUES (101, 150.75, 1);
+
+INSERT INTO ORDERS (OrderID, OrderDate, TotalAmount, CustomerID)
+VALUES (102, '2026-04-15 10:00:00', 200.00, 2);
+
+SELECT * FROM CUSTOMERS;
+SELECT * FROM ORDERS;
